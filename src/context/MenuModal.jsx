@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { GRAND_SUNDAY_MENU } from '../data/site.js'
 import './MenuModal.css'
 
-const MenuModalCtx = createContext({ openMenu: () => {} })
+const MenuModalCtx = createContext({ openMenu: () => {}, isMenuOpen: false })
 export const useMenuModal = () => useContext(MenuModalCtx)
 
 /** Provides openMenu() anywhere in the app and renders the Grand Sunday menu popup. */
@@ -24,7 +24,7 @@ export function MenuModalProvider({ children }) {
   }, [open])
 
   return (
-    <MenuModalCtx.Provider value={{ openMenu }}>
+    <MenuModalCtx.Provider value={{ openMenu, isMenuOpen: open }}>
       {children}
       {open && (
         <div className="menu-modal" onClick={close} role="dialog" aria-modal="true" aria-label="Grand Sunday Breakfast menu">

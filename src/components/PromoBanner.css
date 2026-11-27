@@ -45,10 +45,10 @@
 .promo__menu-btn {
   position: absolute;
   left: 50%;
-  bottom: 20px;
+  bottom: 0;
   transform: translate(-50%, 50%); /* sits on the bottom edge so it never covers the artwork */
   line-height: 1.2;
-  padding: 6px 30px;
+  padding: 10px 34px;
   border: 0;
   border-radius: 30px;
   background: #d9541e; /* matches the orange "GRAND" text */
@@ -72,4 +72,18 @@
     max-height: 78vh;
   }
   .promo__close { top: -14px; right: -12px; }
+}
+
+/* ---------- Banner fade-in + link button ---------- */
+.promo__slide { display: block; animation: promoFade 0.45s ease; }
+
+@keyframes promoFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+a.promo__menu-btn {
+  display: inline-block;
+  text-decoration: none;
+  white-space: nowrap;
 }
