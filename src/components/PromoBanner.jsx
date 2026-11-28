@@ -11,7 +11,8 @@ const NEXT_DELAY = 500 // ms between closing one banner and opening the next
 /**
  * Promo popups from src/data/promos.js, shown ONE AFTER ANOTHER:
  * banner 1 opens on load → visitor closes it → banner 2 opens → …
- * If a button opens the Grand Sunday menu, the next banner waits until that menu is closed.
+ * The "Menu" button can open a menu image popup (menuImage), the Grand Sunday menu, or a PDF.
+ * If a menu popup is open, the next banner waits until it is closed.
  */
 export default function PromoBanner() {
   const [i, setI] = useState(0) // which banner
@@ -72,22 +73,24 @@ export default function PromoBanner() {
           <img src={p.mobile} alt={p.alt} />
         </picture>
 
-                {!p.hideButton && (p.pdf ? (
-          // opens the PDF in a new tab and moves on to the next banner
-          <a className="promo__menu-btn" href={p.pdf} target="_blank" rel="noreferrer" onClick={close}>
-            {p.buttonLabel || 'Menu'}
-          </a>
-        ) : (
-          <button
-            className="promo__menu-btn"
-            onClick={() => {
-              close()
-              if (p.action === 'grandSunday') openMenu()
-            }}
-          >
-            {p.buttonLabel || 'Menu'}
-          </button>
-        ))}
+        {!p.hideButton &&
+          (p.pdf ? (
+            // opens the PDF in a new tab and moves on to the next banner
+            <a className="promo__menu-btn" href={p.pdf} target="_blank" rel="noreferrer" onClick={close}>
+              {p.buttonLabel || 'Menu'}
+            </a>
+          ) : (
+            <button
+              className="promo__menu-btn"
+              onClick={() => {
+                close()
+                if (p.menuImage) openMenu(p.menuImage, `${p.alt} – menu`) // menu image popup
+                else if (p.action === 'grandSunday') openMenu() // Grand Sunday menu image
+              }}
+            >
+              {p.buttonLabel || 'Menu'}
+            </button>
+          ))}
       </div>
     </div>
   )
